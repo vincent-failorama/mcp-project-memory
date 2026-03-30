@@ -1,0 +1,22 @@
+{
+  "name": "mcp-project-memory",
+  "version": "1.0.0",
+  "description": "Serveur MCP — Mémoire de projet persistante pour Claude",
+  "type": "module",
+  "bin": {
+    "mcp-project-memory": "./dist/index.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "dev": "tsc --watch",
+    "start": "node dist/index.js",
+    "rebuild": "npm run build && echo Build OK"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.0.0"
+  },
+  "devDependencies": {
+    "typescript": "^5.0.0",
+    "@types/node": "^20.0.0"
+  }
+}
