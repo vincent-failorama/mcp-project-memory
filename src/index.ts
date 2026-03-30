@@ -206,12 +206,25 @@ function indexProject(projectPath: string): ProjectMap {
     pkgName = pkg.name || pkgName
     dependencies = { ...pkg.dependencies, ...pkg.devDependencies }
     const deps = dependencies
-    if (deps['next'])             framework = `Next.js ${deps['next']}`
-    else if (deps['nuxt'])        framework = `Nuxt ${deps['nuxt']}`
+
+    // Framework principal
+    if (deps['next'])              framework = `Next.js ${deps['next']}`
+    else if (deps['nuxt'])         framework = `Nuxt ${deps['nuxt']}`
     else if (deps['@sveltejs/kit'])framework = 'SvelteKit'
-    else if (deps['remix'])       framework = 'Remix'
-    else if (deps['react'])       framework = `React ${deps['react']}`
-    else if (deps['vue'])         framework = `Vue ${deps['vue']}`
+    else if (deps['remix'])        framework = 'Remix'
+    else if (deps['react'])        framework = `React ${deps['react']}`
+    else if (deps['vue'])          framework = `Vue ${deps['vue']}`
+
+    // Services backend détectés
+    const services: string[] = []
+    if (deps['@supabase/supabase-js'] || deps['@supabase/ssr']) services.push('Supabase')
+    if (deps['prisma'] || deps['@prisma/client'])               services.push('Prisma')
+    if (deps['drizzle-orm'])                                    services.push('Drizzle')
+    if (deps['mongoose'])                                       services.push('MongoDB')
+    if (deps['resend'])                                         services.push('Resend')
+    if (deps['stripe'])                                         services.push('Stripe')
+    if (deps['@sentry/nextjs'] || deps['@sentry/node'])        services.push('Sentry')
+    if (services.length) framework += ` + ${services.join(', ')}`
   } catch { /* no package.json */ }
 
   const allFiles = walkDir(root)
